@@ -58,32 +58,35 @@ rewarded-app-fraud-anomaly-detection/
 ├── api_anomaly.py                # FastAPI app for anomaly scoring
 ├── requirements.txt              # Python dependencies
 └── README.md
+```
+---
 
-⚙️ Setup & Installatio
+## ⚙️ Setup & Installation
 
 1. Create virtual environment
 
+```
 cd ~/Desktop/rewarded-app-fraud-anomaly-detection
-
 python3 -m venv .venv
 source .venv/bin/activate
 pip install --upgrade pip
 pip install -r requirements.txt
+```
 
 2. Generate synthetic data
-
+```
 python src/generate_events.py
-
+```
 3. Train the autoencoder
-
+```
 python src/train_autoencoder.py
-
-🚀 Running the Anomaly Detection API
+```
+## 🚀 Running the Anomaly Detection API
 
 With the virtual environment activated: uvicorn api_anomaly:app --reload --port 8010
 
 Health check
-
+```
 In another terminal:curl http://127.0.0.1:8010/health
 
 Example response:
@@ -95,10 +98,10 @@ Example response:
   "num_features": 10,
   "threshold": 2.0780539512634277
 }
-
+```
 
 Scoring a single user
-
+```
 curl -X POST "http://127.0.0.1:8010/score_user" \
   -H "Content-Type: application/json" \
   -d '{
@@ -114,9 +117,9 @@ curl -X POST "http://127.0.0.1:8010/score_user" \
     "avg_rewards_per_second": 0.5,
     "avg_rewards_per_view": 1.5
   }'
-
+```
 Example response:
-
+```
 {
   "user_id": "test_user",
   "anomaly_score": 30.35,
@@ -124,8 +127,8 @@ Example response:
   "is_anomalous": true,
   "anomaly_probability": 1.0
 }
-
-🧠 How the Model Works
+```
+## 🧠 How the Model Works
 
 The autoencoder is trained to reconstruct normal user feature vectors.
 
@@ -159,7 +162,7 @@ Isolation Forest
 
 Sequence models (LSTM / Transformer) on session sequences
 
-🧑‍💻 Tech Stack
+## 🧑‍💻 Tech Stack
 
 Python 3.9
 
@@ -172,5 +175,8 @@ FastAPI – HTTP API
 Uvicorn – ASGI server
 
 
+## 🙋‍♂️ Author
 
+Juan Sebastián Enciso García
+Data Scientist | Machine Learning | Reinforcement Learning
 
